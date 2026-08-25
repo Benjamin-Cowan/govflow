@@ -1,0 +1,709 @@
+<div class="review-page">
+
+  @if (request) {
+
+    <!-- BREADCRUMB -->
+
+    <div class="breadcrumb">
+
+      <a routerLink="/requests">
+        Requests
+      </a>
+
+      <span>/</span>
+
+      <a
+        [routerLink]="[
+          '/requests',
+          request.id
+        ]"
+      >
+        {{ request.id }}
+      </a>
+
+      <span>/</span>
+
+      <span>
+        Review
+      </span>
+
+    </div>
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+      <div>
+
+        <h1>
+          Review Request
+        </h1>
+
+        <p>
+          Review request details and
+          submit your decision.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="cancel()"
+      >
+        Back to Request
+      </button>
+
+    </div>
+
+
+    <div class="content-grid">
+
+      <!-- MAIN CONTENT -->
+
+      <main>
+
+        <!-- REQUEST SUMMARY -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                {{ request.title }}
+              </h2>
+
+              <p>
+                {{ request.id }}
+                ·
+                {{ request.type }}
+              </p>
+
+            </div>
+
+
+            <span class="status">
+              {{ request.status }}
+            </span>
+
+          </div>
+
+
+          <div class="details-grid">
+
+            <div>
+
+              <span>
+                Requester
+              </span>
+
+              <strong>
+                {{ request.owner }}
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Department
+              </span>
+
+              <strong>
+                {{ request.department }}
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Priority
+              </span>
+
+              <strong>
+                {{ request.priority }}
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Submitted
+              </span>
+
+              <strong>
+
+                @if (
+                  request.submittedDate
+                ) {
+
+                  {{
+                    request.submittedDate
+                      | date:'MMM d, y'
+                  }}
+
+                } @else {
+
+                  Not submitted
+
+                }
+
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Requested Completion
+              </span>
+
+              <strong>
+                {{
+                  request.requestedDate
+                    | date:'MMM d, y'
+                }}
+              </strong>
+
+            </div>
+
+
+            <div>
+
+              <span>
+                Estimated Cost
+              </span>
+
+              <strong>
+                {{
+                  request.estimatedCost
+                    | currency
+                }}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- DESCRIPTION -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>
+              Description
+            </h2>
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              {{ request.description }}
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- JUSTIFICATION -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Business Justification
+            </h2>
+
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              {{ request.justification }}
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Supporting Documents
+              </h2>
+
+              <p>
+                {{ documents.length }}
+                attached file(s)
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="document-list">
+
+            @for (
+              document of documents;
+              track document.name
+            ) {
+
+              <div class="document-item">
+
+                <div class="document-info">
+
+                  <div class="document-icon">
+                    📄
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      {{ document.name }}
+                    </strong>
+
+                    <span>
+                      {{ document.size }}
+                      · Uploaded
+                      {{ document.uploaded }}
+                    </span>
+
+                  </div>
+
+                </div>
+
+
+                <button
+                  type="button"
+                  class="download-button"
+                  (click)="
+                    downloadDocument(
+                      document
+                    )
+                  "
+                >
+                  Download
+                </button>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+      </main>
+
+
+      <!-- REVIEW SIDEBAR -->
+
+      <aside>
+
+        <form
+          [formGroup]="reviewForm"
+          (ngSubmit)="submitDecision()"
+        >
+
+          <section class="card decision-card">
+
+            <div class="card-header">
+
+              <div>
+
+                <h2>
+                  Review Decision
+                </h2>
+
+                <p>
+                  Select an action for
+                  this request.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <!-- DECISIONS -->
+
+            <div class="decision-options">
+
+              <!-- APPROVE -->
+
+              <button
+                type="button"
+                class="
+                  decision-option
+                  approve
+                "
+                [class.selected]="
+                  selectedDecision ===
+                    'Approve'
+                "
+                (click)="
+                  chooseDecision(
+                    'Approve'
+                  )
+                "
+              >
+
+                <div class="decision-icon">
+                  ✓
+                </div>
+
+                <div>
+
+                  <strong>
+                    Approve
+                  </strong>
+
+                  <span>
+                    Approve the request
+                    and move it to the
+                    next workflow step.
+                  </span>
+
+                </div>
+
+              </button>
+
+
+              <!-- REQUEST CHANGES -->
+
+              <button
+                type="button"
+                class="
+                  decision-option
+                  changes
+                "
+                [class.selected]="
+                  selectedDecision ===
+                    'Request Changes'
+                "
+                (click)="
+                  chooseDecision(
+                    'Request Changes'
+                  )
+                "
+              >
+
+                <div class="decision-icon">
+                  ↻
+                </div>
+
+                <div>
+
+                  <strong>
+                    Request Changes
+                  </strong>
+
+                  <span>
+                    Return the request
+                    for additional
+                    information or
+                    corrections.
+                  </span>
+
+                </div>
+
+              </button>
+
+
+              <!-- REJECT -->
+
+              <button
+                type="button"
+                class="
+                  decision-option
+                  reject
+                "
+                [class.selected]="
+                  selectedDecision ===
+                    'Reject'
+                "
+                (click)="
+                  chooseDecision(
+                    'Reject'
+                  )
+                "
+              >
+
+                <div class="decision-icon">
+                  ×
+                </div>
+
+                <div>
+
+                  <strong>
+                    Reject
+                  </strong>
+
+                  <span>
+                    Reject the request
+                    and close the current
+                    workflow.
+                  </span>
+
+                </div>
+
+              </button>
+
+            </div>
+
+
+            @if (
+              submitted &&
+              !selectedDecision
+            ) {
+
+              <div class="decision-error">
+                Select a review decision.
+              </div>
+
+            }
+
+
+            <!-- COMMENTS -->
+
+            <div class="comments-section">
+
+              <label for="comments">
+
+                Review Comments
+
+                @if (
+                  selectedDecision ===
+                    'Reject' ||
+
+                  selectedDecision ===
+                    'Request Changes'
+                ) {
+
+                  <span class="required">
+                    *
+                  </span>
+
+                }
+
+              </label>
+
+
+              <textarea
+                id="comments"
+                rows="6"
+                maxlength="1000"
+                formControlName="comments"
+                placeholder="
+                  Add comments for the requester...
+                "
+              ></textarea>
+
+
+              <div class="comment-footer">
+
+                <span>
+
+                  @if (
+                    selectedDecision ===
+                      'Reject' ||
+
+                    selectedDecision ===
+                      'Request Changes'
+                  ) {
+
+                    Comments required
+
+                  } @else {
+
+                    Comments optional
+
+                  }
+
+                </span>
+
+
+                <span>
+                  {{
+                    comments.value
+                      ?.length || 0
+                  }}
+                  / 1000
+                </span>
+
+              </div>
+
+
+              @if (
+                comments.touched &&
+                comments.errors?.[
+                  'requiredForDecision'
+                ]
+              ) {
+
+                <div class="error-message">
+
+                  Comments are required
+                  when rejecting or
+                  requesting changes.
+
+                </div>
+
+              }
+
+
+              @if (
+                comments.touched &&
+                comments.errors?.[
+                  'maxlength'
+                ]
+              ) {
+
+                <div class="error-message">
+
+                  Comments cannot exceed
+                  1000 characters.
+
+                </div>
+
+              }
+
+            </div>
+
+
+            <!-- DECISION SUMMARY -->
+
+            @if (
+              selectedDecision
+            ) {
+
+              <div
+                class="decision-summary"
+                [class.approve]="
+                  selectedDecision ===
+                    'Approve'
+                "
+                [class.changes]="
+                  selectedDecision ===
+                    'Request Changes'
+                "
+                [class.reject]="
+                  selectedDecision ===
+                    'Reject'
+                "
+              >
+
+                <strong>
+                  Selected action:
+                  {{ selectedDecision }}
+                </strong>
+
+
+                @switch (
+                  selectedDecision
+                ) {
+
+                  @case ('Approve') {
+
+                    <span>
+                      This request will
+                      be approved.
+                    </span>
+
+                  }
+
+
+                  @case (
+                    'Request Changes'
+                  ) {
+
+                    <span>
+                      The requester will
+                      need to update and
+                      resubmit the request.
+                    </span>
+
+                  }
+
+
+                  @case ('Reject') {
+
+                    <span>
+                      This request will
+                      be marked rejected.
+                    </span>
+
+                  }
+
+                }
+
+              </div>
+
+            }
+
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+              <button
+                type="button"
+                class="secondary-button"
+                (click)="cancel()"
+              >
+                Cancel
+              </button>
+
+
+              <button
+                type="submit"
+                class="submit-button"
+                [disabled]="
+                  !selectedDecision
+                "
+              >
+                Submit Decision
+              </button>
+
+            </div>
+
+          </section>
+
+        </form>
+
+      </aside>
+
+    </div>
+
+  } @else {
+
+    <div class="loading">
+      Loading request...
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,734 @@
+<div class="create-page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>
+        Create Request
+      </h1>
+
+      <p>
+        Submit a new request for review
+        and approval.
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      class="cancel-link"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+
+  </div>
+
+
+  <div class="stepper">
+
+    <div
+      class="step"
+      [class.active]="currentStep === 1"
+      [class.complete]="currentStep > 1"
+      (click)="goToStep(1)"
+    >
+
+      <div class="step-circle">
+
+        @if (currentStep > 1) {
+          ✓
+        } @else {
+          1
+        }
+
+      </div>
+
+      <div>
+        <span>Request Type</span>
+        <small>Select a category</small>
+      </div>
+
+    </div>
+
+
+    <div class="step-line"></div>
+
+
+    <div
+      class="step"
+      [class.active]="currentStep === 2"
+      [class.complete]="currentStep > 2"
+      (click)="goToStep(2)"
+    >
+
+      <div class="step-circle">
+
+        @if (currentStep > 2) {
+          ✓
+        } @else {
+          2
+        }
+
+      </div>
+
+      <div>
+        <span>Details</span>
+        <small>Request information</small>
+      </div>
+
+    </div>
+
+
+    <div class="step-line"></div>
+
+
+    <div
+      class="step"
+      [class.active]="currentStep === 3"
+    >
+
+      <div class="step-circle">
+        3
+      </div>
+
+      <div>
+        <span>Review</span>
+        <small>Confirm and submit</small>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <form
+    [formGroup]="requestForm"
+    (ngSubmit)="submitRequest()"
+  >
+
+    @if (currentStep === 1) {
+
+      <section class="form-card">
+
+        <div class="card-header">
+
+          <h2>
+            Select Request Type
+          </h2>
+
+          <p>
+            Choose the category that best
+            describes your request.
+          </p>
+
+        </div>
+
+
+        <div class="request-type-grid">
+
+          @for (
+            type of requestTypes;
+            track type
+          ) {
+
+            <label
+              class="request-type-card"
+              [class.selected]="
+                f['requestType'].value === type
+              "
+            >
+
+              <input
+                type="radio"
+                formControlName="requestType"
+                [value]="type"
+              >
+
+              <div class="type-icon">
+
+                @switch (type) {
+
+                  @case ('Travel') {
+                    ✈
+                  }
+
+                  @case ('Software') {
+                    ◫
+                  }
+
+                  @case ('Equipment') {
+                    ▣
+                  }
+
+                  @case ('Training') {
+                    🎓
+                  }
+
+                  @case ('Infrastructure') {
+                    ◈
+                  }
+
+                  @case ('Compliance') {
+                    ✓
+                  }
+
+                }
+
+              </div>
+
+
+              <div>
+
+                <strong>
+                  {{ type }}
+                </strong>
+
+                <span>
+
+                  @switch (type) {
+
+                    @case ('Travel') {
+                      Travel authorization and reimbursement.
+                    }
+
+                    @case ('Software') {
+                      Software licenses and applications.
+                    }
+
+                    @case ('Equipment') {
+                      Hardware and office equipment purchases.
+                    }
+
+                    @case ('Training') {
+                      Training, conferences, and development.
+                    }
+
+                    @case ('Infrastructure') {
+                      Infrastructure and technology resources.
+                    }
+
+                    @case ('Compliance') {
+                      Compliance, audit, and accessibility requests.
+                    }
+
+                  }
+
+                </span>
+
+              </div>
+
+            </label>
+
+          }
+
+        </div>
+
+
+        @if (
+          f['requestType'].touched &&
+          f['requestType'].invalid
+        ) {
+
+          <div class="error-message">
+            Select a request type.
+          </div>
+
+        }
+
+      </section>
+
+    }
+
+
+    @if (currentStep === 2) {
+
+      <section class="form-card">
+
+        <div class="card-header">
+
+          <h2>
+            Request Details
+          </h2>
+
+          <p>
+            Provide the information needed
+            to review this request.
+          </p>
+
+        </div>
+
+
+        <div class="form-grid">
+
+          <div class="form-group full-width">
+
+            <label for="title">
+              Request Title
+              <span>*</span>
+            </label>
+
+            <input
+              id="title"
+              type="text"
+              formControlName="title"
+              placeholder="Enter a descriptive title"
+            >
+
+            @if (
+              f['title'].touched &&
+              f['title'].errors?.['required']
+            ) {
+
+              <div class="error-message">
+                Request title is required.
+              </div>
+
+            }
+
+            @if (
+              f['title'].touched &&
+              f['title'].errors?.['minlength']
+            ) {
+
+              <div class="error-message">
+                Request title must be at least 5 characters.
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="department">
+              Department
+              <span>*</span>
+            </label>
+
+            <select
+              id="department"
+              formControlName="department"
+            >
+
+              <option value="">
+                Select department
+              </option>
+
+              @for (
+                department of departments;
+                track department
+              ) {
+
+                <option [value]="department">
+                  {{ department }}
+                </option>
+
+              }
+
+            </select>
+
+            @if (
+              f['department'].touched &&
+              f['department'].invalid
+            ) {
+
+              <div class="error-message">
+                Department is required.
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="priority">
+              Priority
+              <span>*</span>
+            </label>
+
+            <select
+              id="priority"
+              formControlName="priority"
+            >
+
+              @for (
+                priority of priorities;
+                track priority
+              ) {
+
+                <option [value]="priority">
+                  {{ priority }}
+                </option>
+
+              }
+
+            </select>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="requestedDate">
+              Requested Completion Date
+              <span>*</span>
+            </label>
+
+            <input
+              id="requestedDate"
+              type="date"
+              formControlName="requestedDate"
+            >
+
+            @if (
+              f['requestedDate'].touched &&
+              f['requestedDate'].invalid
+            ) {
+
+              <div class="error-message">
+                Requested completion date is required.
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="estimatedCost">
+              Estimated Cost
+            </label>
+
+            <div class="money-input">
+
+              <span>$</span>
+
+              <input
+                id="estimatedCost"
+                type="number"
+                min="0"
+                step="0.01"
+                formControlName="estimatedCost"
+                placeholder="0.00"
+              >
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label for="description">
+              Description
+              <span>*</span>
+            </label>
+
+            <textarea
+              id="description"
+              rows="5"
+              formControlName="description"
+              placeholder="Describe what you are requesting..."
+            ></textarea>
+
+            @if (
+              f['description'].touched &&
+              f['description'].errors?.['required']
+            ) {
+
+              <div class="error-message">
+                Description is required.
+              </div>
+
+            }
+
+            @if (
+              f['description'].touched &&
+              f['description'].errors?.['minlength']
+            ) {
+
+              <div class="error-message">
+                Description must be at least 10 characters.
+              </div>
+
+            }
+
+          </div>
+
+
+          <div class="form-group full-width">
+
+            <label for="justification">
+              Business Justification
+              <span>*</span>
+            </label>
+
+            <textarea
+              id="justification"
+              rows="5"
+              formControlName="justification"
+              placeholder="Explain why this request is necessary..."
+            ></textarea>
+
+            @if (
+              f['justification'].touched &&
+              f['justification'].errors?.['required']
+            ) {
+
+              <div class="error-message">
+                Business justification is required.
+              </div>
+
+            }
+
+            @if (
+              f['justification'].touched &&
+              f['justification'].errors?.['minlength']
+            ) {
+
+              <div class="error-message">
+                Business justification must be at least 10 characters.
+              </div>
+
+            }
+
+          </div>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    @if (currentStep === 3) {
+
+      <section class="form-card">
+
+        <div class="card-header">
+
+          <h2>
+            Review Request
+          </h2>
+
+          <p>
+            Confirm the information below
+            before submitting.
+          </p>
+
+        </div>
+
+
+        <div class="review-section">
+
+          <div class="review-heading">
+
+            <h3>
+              Request Information
+            </h3>
+
+            <button
+              type="button"
+              (click)="currentStep = 1"
+            >
+              Edit
+            </button>
+
+          </div>
+
+
+          <div class="review-grid">
+
+            <div>
+              <span>Request Type</span>
+              <strong>{{ f['requestType'].value }}</strong>
+            </div>
+
+            <div>
+              <span>Priority</span>
+              <strong>{{ f['priority'].value }}</strong>
+            </div>
+
+            <div>
+              <span>Title</span>
+              <strong>{{ f['title'].value }}</strong>
+            </div>
+
+            <div>
+              <span>Department</span>
+              <strong>{{ f['department'].value }}</strong>
+            </div>
+
+            <div>
+              <span>Completion Date</span>
+
+              <strong>
+                {{
+                  f['requestedDate'].value
+                    | date:'MMM d, y'
+                }}
+              </strong>
+            </div>
+
+            <div>
+              <span>Estimated Cost</span>
+
+              <strong>
+
+                @if (
+                  f['estimatedCost'].value
+                ) {
+
+                  {{
+                    f['estimatedCost'].value
+                      | currency
+                  }}
+
+                } @else {
+
+                  Not provided
+
+                }
+
+              </strong>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="review-section">
+
+          <div class="review-heading">
+
+            <h3>Description</h3>
+
+            <button
+              type="button"
+              (click)="currentStep = 2"
+            >
+              Edit
+            </button>
+
+          </div>
+
+          <p class="review-text">
+            {{ f['description'].value }}
+          </p>
+
+        </div>
+
+
+        <div class="review-section">
+
+          <div class="review-heading">
+
+            <h3>
+              Business Justification
+            </h3>
+
+            <button
+              type="button"
+              (click)="currentStep = 2"
+            >
+              Edit
+            </button>
+
+          </div>
+
+          <p class="review-text">
+            {{ f['justification'].value }}
+          </p>
+
+        </div>
+
+
+        <div class="certification">
+
+          <span>ⓘ</span>
+
+          <p>
+            By submitting this request,
+            you certify that the information
+            provided is accurate and complete.
+          </p>
+
+        </div>
+
+      </section>
+
+    }
+
+
+    <div class="form-actions">
+
+      <div>
+<!--        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="savingDraft"
+          (click)="saveDraft()"
+        >
+
+          @if (savingDraft) {
+            Saving...
+          } @else {
+            Save Draft
+          }
+
+        </button>-->
+
+
+      </div>
+
+
+      <div class="right-actions">
+
+        @if (currentStep > 1) {
+
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="previousStep()"
+          >
+            Back
+          </button>
+
+        }
+
+
+        @if (currentStep < 3) {
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="nextStep()"
+          >
+            Continue
+          </button>
+
+        } @else {
+
+          <button
+            type="submit"
+            class="primary-button"
+          >
+            Submit Request
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+  </form>
+
+</div>

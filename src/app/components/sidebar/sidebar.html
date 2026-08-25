@@ -1,0 +1,142 @@
+<!-- Mobile Menu Button -->
+
+<button
+  type="button"
+  class="mobile-menu-button"
+  (click)="toggleSidebar()"
+  aria-label="Open navigation"
+>
+  ☰
+</button>
+
+
+<!-- Mobile Overlay -->
+
+@if (isOpen) {
+  <div
+    class="sidebar-overlay"
+    (click)="closeSidebar()"
+  ></div>
+}
+
+
+<!-- Sidebar -->
+
+<aside
+  class="sidebar"
+  [class.open]="isOpen"
+  [class.collapsed]="collapsed"
+>
+
+  <!-- Brand -->
+
+  <div class="sidebar-brand">
+
+    <div class="brand-icon">
+      🏛
+    </div>
+
+    <div class="brand-text">
+      <strong>GovFlow</strong>
+      <span>Request Management</span>
+    </div>
+
+    <button
+      type="button"
+      class="close-button"
+      (click)="closeSidebar()"
+      aria-label="Close navigation"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <!-- Create Request -->
+
+  <div class="new-request-container">
+
+    <button
+      type="button"
+      class="new-request-button"
+      (click)="createRequest()"
+    >
+      <span class="plus-icon">
+        +
+      </span>
+
+      New Request
+    </button>
+
+  </div>
+
+
+  <!-- Main Navigation -->
+
+  <nav class="sidebar-nav">
+
+    <div class="nav-label">
+      WORKSPACE
+    </div>
+
+    @for (
+      item of mainNavItems;
+      track item.route
+    ) {
+
+      <a
+        class="nav-item"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{
+          exact: item.route === '/dashboard'
+        }"
+        (click)="closeSidebar()"
+      >
+
+        <span class="nav-icon">
+          {{ item.icon }}
+        </span>
+
+        <span class="nav-text">
+          {{ item.label }}
+        </span>
+
+      </a>
+
+    }
+
+
+   
+
+  </nav>
+
+
+  <!-- Bottom Information -->
+
+  <div class="sidebar-footer">
+
+    <div class="system-status">
+
+      <span class="status-dot"></span>
+
+      <div>
+        <strong>
+          System Operational
+        </strong>
+
+        <span>
+          All services available
+        </span>
+      </div>
+
+    </div>
+
+    <div class="version">
+      GovFlow v1.0.0
+    </div>
+
+  </div>
+
+</aside>

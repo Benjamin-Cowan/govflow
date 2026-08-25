@@ -1,0 +1,38 @@
+.app-layout {
+  min-height: 100vh; overflow: visible;
+}
+
+/* Main area when sidebar is expanded */
+
+.main-area {
+  margin-left: 250px;
+  min-height: 100vh;
+
+  transition: margin-left 0.25s ease;
+ overflow: visible;
+  background: #f7f9fc;
+}
+
+
+/* Main area when sidebar is collapsed */
+
+.app-layout.sidebar-collapsed .main-area {
+  margin-left: 72px;
+}
+
+
+/* Routed page content */
+
+.page-content {
+  min-height: calc(100vh - 64px);
+}
+
+
+/* Mobile */
+
+@media (max-width: 800px) {
+  .main-area,
+  .app-layout.sidebar-collapsed .main-area {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,358 @@
+<div class="login-page">
+
+  <!-- Left Branding Panel -->
+  <section class="brand-panel">
+
+    <div class="brand-content">
+
+      <div class="government-icon">
+        🏛
+      </div>
+
+      <h1>GovFlow</h1>
+
+      <p class="tagline">
+        Secure. Compliant. Connected.
+      </p>
+
+      <div class="brand-divider"></div>
+
+      <p class="brand-description">
+        Streamlining government requests and approvals
+        with secure, efficient workflows.
+      </p>
+
+      <div class="security-features">
+
+        <div class="security-feature">
+          <span>✓</span>
+          Secure request management
+        </div>
+
+        <div class="security-feature">
+          <span>✓</span>
+          Automated approval workflows
+        </div>
+
+        <div class="security-feature">
+          <span>✓</span>
+          Centralized request tracking
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="government-footer">
+      U.S. Government Information System
+    </div>
+
+  </section>
+
+
+  <!-- Login Panel -->
+  <section class="login-panel">
+
+    <div class="login-container">
+
+      <!-- Mobile Logo -->
+
+      <div class="mobile-logo">
+        <span>🏛</span>
+        GovFlow
+      </div>
+
+
+      <!-- Heading -->
+
+      <div class="login-heading">
+
+        <h2>Welcome Back</h2>
+
+        <p>
+          Sign in to continue to GovFlow
+        </p>
+
+      </div>
+
+
+      <!-- Demo Account -->
+
+      <div class="demo-account">
+
+        <div class="demo-header">
+
+          <div>
+
+            <div class="demo-title">
+              Demo Account
+            </div>
+
+            <p>
+              Use these credentials to explore GovFlow.
+            </p>
+
+          </div>
+
+          <span class="demo-badge">
+            DEMO
+          </span>
+
+        </div>
+
+
+        <div class="demo-credentials">
+
+          <div class="demo-row">
+
+            <span>Email</span>
+
+            <strong>
+              benjamin.cowan@agency.gov
+            </strong>
+
+          </div>
+
+          <div class="demo-row">
+
+            <span>Password</span>
+
+            <strong>
+              GovFlow123!
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="demo-button"
+          (click)="useDemoAccount()"
+        >
+          Use Demo Account
+        </button>
+
+      </div>
+
+
+      <!-- Login Form -->
+
+      <form
+        [formGroup]="loginForm"
+        (ngSubmit)="login()"
+        novalidate
+      >
+
+        <!-- Email -->
+
+        <div class="form-group">
+
+          <label for="email">
+            Email Address
+          </label>
+
+          <div class="input-wrapper">
+
+            <span class="input-icon">
+              ✉
+            </span>
+
+            <input
+              id="email"
+              type="email"
+              formControlName="email"
+              placeholder="name@agency.gov"
+              autocomplete="email"
+              [class.input-error]="
+                submitted &&
+                f['email'].invalid
+              "
+            >
+
+          </div>
+
+
+          @if (
+            submitted &&
+            f['email'].errors?.['required']
+          ) {
+
+            <div class="error-message">
+              Email address is required.
+            </div>
+
+          }
+
+
+          @if (
+            submitted &&
+            f['email'].errors?.['email']
+          ) {
+
+            <div class="error-message">
+              Enter a valid email address.
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- Password -->
+
+        <div class="form-group">
+
+          <div class="password-heading">
+
+            <label for="password">
+              Password
+            </label>
+
+            <a
+              href="#"
+              class="forgot-password"
+              (click)="$event.preventDefault()"
+            >
+              Forgot password?
+            </a>
+
+          </div>
+
+
+          <div class="password-wrapper">
+
+            <span class="input-icon">
+              🔒
+            </span>
+
+            <input
+              id="password"
+              [type]="
+                showPassword
+                  ? 'text'
+                  : 'password'
+              "
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              [class.input-error]="
+                submitted &&
+                f['password'].invalid
+              "
+            >
+
+            <button
+              type="button"
+              class="show-password"
+              (click)="togglePassword()"
+              [attr.aria-label]="
+                showPassword
+                  ? 'Hide password'
+                  : 'Show password'
+              "
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+
+          @if (
+            submitted &&
+            f['password'].errors?.['required']
+          ) {
+
+            <div class="error-message">
+              Password is required.
+            </div>
+
+          }
+
+        </div>
+
+
+        <!-- Login Error -->
+
+        @if (loginError) {
+
+          <div class="login-error">
+
+            <span class="login-error-icon">
+              !
+            </span>
+
+            <span>
+              {{ loginError }}
+            </span>
+
+          </div>
+
+        }
+
+
+        <!-- Sign In -->
+
+        <button
+          type="submit"
+          class="signin-button"
+        >
+          Sign In
+        </button>
+
+
+        <!-- Divider -->
+
+        <div class="or-divider">
+          <span>or</span>
+        </div>
+
+
+        <!-- PIV / CAC -->
+
+        <button
+          type="button"
+          class="piv-button"
+          (click)="pivLogin()"
+        >
+
+          <span class="piv-icon">
+            ▣
+          </span>
+
+          Sign in with PIV / CAC
+
+        </button>
+
+      </form>
+
+
+      <!-- Government Notice -->
+
+      <div class="security-message">
+
+        <div class="shield">
+          ◇
+        </div>
+
+        <div>
+
+          <strong>
+            U.S. Government System
+          </strong>
+
+          <p>
+            This system is for authorized use only.
+            Activity may be monitored and recorded.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

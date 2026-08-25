@@ -1,0 +1,542 @@
+<div class="requests-page">
+
+  <!-- PAGE HEADER -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>
+        Requests
+      </h1>
+
+      <p>
+        View and manage government
+        workflow requests.
+      </p>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="create-button"
+      (click)="createRequest()"
+    >
+
+      <span>
+        +
+      </span>
+
+      Create Request
+
+    </button>
+
+  </div>
+
+
+  <!-- FILTERS -->
+
+  <div class="filter-card">
+
+    <div class="search-container">
+
+      <span class="search-icon">
+        ⌕
+      </span>
+
+      <input
+        type="search"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="applyFilters()"
+        placeholder="Search requests..."
+        aria-label="Search requests"
+      >
+
+    </div>
+
+
+    <select
+      [(ngModel)]="selectedStatus"
+      (ngModelChange)="applyFilters()"
+      aria-label="Filter by status"
+    >
+
+      @for (
+        status of statuses;
+        track status
+      ) {
+
+        <option
+          [value]="status"
+        >
+
+          {{
+            status === 'All'
+              ? 'All Statuses'
+              : status
+          }}
+
+        </option>
+
+      }
+
+    </select>
+
+
+    <select
+      [(ngModel)]="selectedType"
+      (ngModelChange)="applyFilters()"
+      aria-label="Filter by request type"
+    >
+
+      @for (
+        type of types;
+        track type
+      ) {
+
+        <option
+          [value]="type"
+        >
+
+          {{
+            type === 'All'
+              ? 'All Types'
+              : type
+          }}
+
+        </option>
+
+      }
+
+    </select>
+
+
+    @if (
+      searchTerm ||
+      selectedStatus !== 'All' ||
+      selectedType !== 'All'
+    ) {
+
+      <button
+        type="button"
+        class="clear-button"
+        (click)="clearFilters()"
+      >
+        Clear Filters
+      </button>
+
+    }
+
+  </div>
+
+
+  <!-- REQUEST TABLE CARD -->
+
+  <section class="requests-card">
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th
+              class="sortable"
+              (click)="sort('id')"
+            >
+
+              Request ID
+
+              <span>
+                {{ sortIcon('id') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('title')"
+            >
+
+              Title
+
+              <span>
+                {{ sortIcon('title') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('type')"
+            >
+
+              Type
+
+              <span>
+                {{ sortIcon('type') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('owner')"
+            >
+
+              Owner
+
+              <span>
+                {{ sortIcon('owner') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('status')"
+            >
+
+              Status
+
+              <span>
+                {{ sortIcon('status') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('priority')"
+            >
+
+              Priority
+
+              <span>
+                {{ sortIcon('priority') }}
+              </span>
+
+            </th>
+
+
+            <th
+              class="sortable"
+              (click)="sort('submittedDate')"
+            >
+
+              Submitted
+
+              <span>
+                {{
+                  sortIcon(
+                    'submittedDate'
+                  )
+                }}
+              </span>
+
+            </th>
+
+
+            <th class="actions-heading">
+              Actions
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody>
+
+          @for (
+            request of paginatedRequests;
+            track request.id
+          ) {
+
+            <tr
+              class="request-row"
+              (click)="viewRequest(request)"
+            >
+
+              <td>
+
+                <a
+                  class="request-id"
+                  [routerLink]="[
+                    '/requests',
+                    request.id
+                  ]"
+                  (click)="
+                    $event.stopPropagation()
+                  "
+                >
+                  {{ request.id }}
+                </a>
+
+              </td>
+
+
+              <td class="request-title">
+
+                {{ request.title }}
+
+              </td>
+
+
+              <td>
+
+                {{ request.type }}
+
+              </td>
+
+
+              <td>
+
+                {{ request.owner }}
+
+              </td>
+
+
+              <td>
+
+                <span
+                  class="status"
+                  [ngClass]="
+                    getStatusClass(
+                      request.status
+                    )
+                  "
+                >
+                  {{ request.status }}
+                </span>
+
+              </td>
+
+
+              <td>
+
+                <span
+                  class="priority"
+                  [class.priority-low]="
+                    request.priority === 'Low'
+                  "
+                  [class.priority-normal]="
+                    request.priority === 'Normal'
+                  "
+                  [class.priority-high]="
+                    request.priority === 'High'
+                  "
+                  [class.priority-urgent]="
+                    request.priority === 'Urgent'
+                  "
+                >
+                  {{ request.priority }}
+                </span>
+
+              </td>
+
+
+              <td>
+
+                @if (
+                  request.submittedDate
+                ) {
+
+                  {{
+                    request.submittedDate
+                      | date:'MMM d, y'
+                  }}
+
+                } @else {
+
+                  <span class="not-submitted">
+                    Draft
+                  </span>
+
+                }
+
+              </td>
+
+
+              <td class="actions">
+
+                <button
+                  type="button"
+                  class="action-button"
+                  title="View request"
+                  (click)="
+                    $event.stopPropagation();
+                    viewRequest(request)
+                  "
+                >
+                  •••
+                </button>
+
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+
+              <td
+                colspan="8"
+                class="empty-state"
+              >
+
+                <div class="empty-icon">
+                  📄
+                </div>
+
+                <h3>
+                  No requests found
+                </h3>
+
+                <p>
+                  Try changing your
+                  search or filters.
+                </p>
+
+                <button
+                  type="button"
+                  (click)="clearFilters()"
+                >
+                  Clear Filters
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    @if (
+      filteredRequests.length > 0
+    ) {
+
+      <div class="pagination-container">
+
+        <div class="result-count">
+
+          Showing
+
+          <strong>
+            {{ startResult }}
+          </strong>
+
+          to
+
+          <strong>
+            {{ endResult }}
+          </strong>
+
+          of
+
+          <strong>
+            {{ filteredRequests.length }}
+          </strong>
+
+          requests
+
+        </div>
+
+
+        <div class="pagination">
+
+          <button
+            type="button"
+            class="page-arrow"
+            [disabled]="
+              currentPage === 1
+            "
+            (click)="previousPage()"
+          >
+            ‹
+          </button>
+
+
+          @for (
+            page of pages;
+            track page
+          ) {
+
+            <button
+              type="button"
+              class="page-button"
+              [class.active]="
+                currentPage === page
+              "
+              (click)="goToPage(page)"
+            >
+              {{ page }}
+            </button>
+
+          }
+
+
+          <button
+            type="button"
+            class="page-arrow"
+            [disabled]="
+              currentPage === totalPages
+            "
+            (click)="nextPage()"
+          >
+            ›
+          </button>
+
+        </div>
+
+
+        <select
+          class="page-size"
+          [(ngModel)]="pageSize"
+          (ngModelChange)="
+            currentPage = 1
+          "
+          aria-label="Requests per page"
+        >
+
+          <option [ngValue]="5">
+            5 per page
+          </option>
+
+          <option [ngValue]="8">
+            8 per page
+          </option>
+
+          <option [ngValue]="10">
+            10 per page
+          </option>
+
+          <option [ngValue]="20">
+            20 per page
+          </option>
+
+        </select>
+
+      </div>
+
+    }
+
+  </section>
+
+</div>

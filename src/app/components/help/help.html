@@ -1,0 +1,317 @@
+<div class="help-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Help Center</h1>
+
+      <p>
+        Guidance for using GovFlow request
+        management features.
+      </p>
+    </div>
+
+  </div>
+
+
+  <section class="intro-card">
+
+    <div class="intro-icon">
+      ?
+    </div>
+
+    <div>
+      <h2>How can we help?</h2>
+
+      <p>
+        GovFlow helps users create,
+        track, review, and manage requests
+        through a centralized workflow.
+      </p>
+    </div>
+
+  </section>
+
+
+  <section class="help-section">
+
+    <div class="section-heading">
+
+      <h2>Common Tasks</h2>
+
+      <p>
+        Quick guidance for the main GovFlow workflows.
+      </p>
+
+    </div>
+
+
+    <div class="topic-grid">
+
+      @for (
+        topic of topics;
+        track topic.title
+      ) {
+
+        @if (topic.route) {
+
+          <a
+            class="topic-card"
+            [routerLink]="topic.route"
+          >
+
+            <div>
+
+              <h3>
+                {{ topic.title }}
+              </h3>
+
+              <p>
+                {{ topic.description }}
+              </p>
+
+            </div>
+
+            <span class="topic-arrow">
+              →
+            </span>
+
+          </a>
+
+        } @else {
+
+          <div class="topic-card">
+
+            <div>
+
+              <h3>
+                {{ topic.title }}
+              </h3>
+
+              <p>
+                {{ topic.description }}
+              </p>
+
+            </div>
+
+          </div>
+
+        }
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <section class="help-card">
+
+    <div class="help-card-header">
+      <h2>Request Lifecycle</h2>
+
+      <p>
+        A typical request moves through these stages.
+      </p>
+    </div>
+
+
+    <div class="workflow">
+
+      <div class="workflow-step">
+
+        <div class="step-number">
+          1
+        </div>
+
+        <div>
+          <strong>Draft</strong>
+
+          <span>
+            The request has been started but
+            has not yet been submitted.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="workflow-line"></div>
+
+
+      <div class="workflow-step">
+
+        <div class="step-number">
+          2
+        </div>
+
+        <div>
+          <strong>Submitted</strong>
+
+          <span>
+            The request has been sent into
+            the review workflow.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="workflow-line"></div>
+
+
+      <div class="workflow-step">
+
+        <div class="step-number">
+          3
+        </div>
+
+        <div>
+          <strong>Under Review</strong>
+
+          <span>
+            A reviewer is evaluating the
+            request.
+          </span>
+        </div>
+
+      </div>
+
+
+      <div class="workflow-line"></div>
+
+
+      <div class="workflow-step">
+
+        <div class="step-number">
+          4
+        </div>
+
+        <div>
+          <strong>Decision</strong>
+
+          <span>
+            The request is approved,
+            rejected, or returned for changes.
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="help-card">
+
+    <div class="help-card-header">
+      <h2>Frequently Asked Questions</h2>
+    </div>
+
+
+    <div class="faq-list">
+
+      <details>
+
+        <summary>
+          How do I create a request?
+        </summary>
+
+        <p>
+          Select New Request from the sidebar,
+          choose a request type, complete the
+          request details, review the information,
+          and submit it.
+        </p>
+
+      </details>
+
+
+      <details>
+
+        <summary>
+          Can I save a request without submitting it?
+        </summary>
+
+        <p>
+          Yes. Use Save Draft while creating a
+          request. The request will remain in
+          Draft status until submitted.
+        </p>
+
+      </details>
+
+
+      <details>
+
+        <summary>
+          What does Under Review mean?
+        </summary>
+
+        <p>
+          Under Review means a reviewer is
+          currently evaluating the request before
+          making a decision.
+        </p>
+
+      </details>
+
+
+      <details>
+
+        <summary>
+          What happens when changes are requested?
+        </summary>
+
+        <p>
+          The request changes to Changes Requested
+          and must be updated before continuing
+          through the workflow.
+        </p>
+
+      </details>
+
+
+      <details>
+
+        <summary>
+          How do I find a specific request?
+        </summary>
+
+        <p>
+          Use the search box in the topbar or
+          search and filter from the Requests page.
+        </p>
+
+      </details>
+
+    </div>
+
+  </section>
+
+
+  <section class="support-card">
+
+    <div>
+
+      <h2>GovFlow Demo</h2>
+
+      <p>
+        This is a portfolio demonstration.
+        Authentication, request data, and review
+        workflows use sample application data.
+      </p>
+
+    </div>
+
+    <a
+      routerLink="/dashboard"
+      class="dashboard-button"
+    >
+      Return to Dashboard
+    </a>
+
+  </section>
+
+</div>

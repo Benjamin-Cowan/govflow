@@ -1,0 +1,298 @@
+<header class="topbar">
+
+  <!-- LEFT -->
+
+  <div class="topbar-left">
+
+    <div class="page-title">
+      GovFlow
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT -->
+
+  <div class="topbar-right">
+
+
+    <!-- SEARCH -->
+
+    <div
+      class="search-container"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="search-box">
+
+        <span class="search-icon">
+          ⌕
+        </span>
+
+
+        <input
+          type="search"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="searchRequests()"
+          placeholder="Search requests..."
+          aria-label="Search requests"
+        >
+
+
+        @if (searchTerm) {
+
+          <button
+            type="button"
+            class="clear-search"
+            aria-label="Clear search"
+            (click)="
+              $event.stopPropagation();
+              clearSearch()
+            "
+          >
+            ×
+          </button>
+
+        }
+
+      </div>
+
+
+      @if (searchOpen) {
+
+        <div
+          class="search-dropdown"
+          (click)="$event.stopPropagation()"
+        >
+
+          @for (
+            request of searchResults;
+            track request.id
+          ) {
+
+            <button
+              type="button"
+              class="search-result"
+              (click)="
+                $event.stopPropagation();
+                selectSearchResult(request)
+              "
+            >
+
+              <div class="search-result-top">
+
+                <strong>
+                  {{ request.title }}
+                </strong>
+
+
+                <span
+                  class="search-status"
+                  [ngClass]="
+                    getStatusClass(
+                      request.status
+                    )
+                  "
+                >
+                  {{ request.status }}
+                </span>
+
+              </div>
+
+
+              <div class="search-result-bottom">
+
+                <span>
+                  {{ request.id }}
+                </span>
+
+                <span>
+                  {{ request.type }}
+                </span>
+
+                <span>
+                  {{ request.owner }}
+                </span>
+
+              </div>
+
+            </button>
+
+          } @empty {
+
+            <div class="no-results">
+
+              <strong>
+                No requests found
+              </strong>
+
+              <span>
+                Try searching by request ID,
+                title, owner, type,
+                department, or status.
+              </span>
+
+            </div>
+
+          }
+
+
+          @if (
+            searchResults.length > 0
+          ) {
+
+            <button
+              type="button"
+              class="view-search-results"
+              (click)="
+                $event.stopPropagation();
+                viewAllSearchResults()
+              "
+            >
+
+              View all results for
+              "{{ searchTerm }}"
+
+            </button>
+
+          }
+
+        </div>
+
+      }
+
+    </div>
+
+
+
+    <!-- NOTIFICATIONS -->
+
+   
+
+    <div class="topbar-divider"></div>
+
+
+    <!-- USER -->
+
+    <div
+      class="dropdown-container"
+      (click)="$event.stopPropagation()"
+    >
+
+      <button
+        type="button"
+        class="user-button"
+        (click)="toggleUserMenu()"
+      >
+
+        <div class="avatar">
+          {{ initials }}
+        </div>
+
+
+        <div class="user-info">
+
+          <strong>
+            {{ user.name }}
+          </strong>
+
+          <span>
+            {{ user.role }}
+          </span>
+
+        </div>
+
+      </button>
+
+
+      @if (
+        userMenuOpen
+      ) {
+
+        <div
+          class="
+            dropdown
+            user-dropdown
+          "
+        >
+
+          <div class="user-dropdown-header">
+
+            <div class="large-avatar">
+              {{ initials }}
+            </div>
+
+
+            <div>
+
+              <strong>
+                {{ user.name }}
+              </strong>
+
+              <span>
+                {{ user.email }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="dropdown-divider"></div>
+<button
+        type="button"
+        class="dropdown-item"
+        (click)="goToHelp()"
+      >
+
+        <span class="dropdown-icon">
+          ?
+        </span>
+
+        <div class="dropdown-text">
+          <strong>Help</strong>
+          <span>GovFlow help center</span>
+        </div>
+
+      </button>
+
+
+          <div class="dropdown-divider"></div>
+
+
+          <button
+            type="button"
+            class="
+              dropdown-item
+              logout-item
+            "
+            (click)="logout()"
+          >
+
+            <span class="dropdown-icon">
+              ↪
+            </span>
+
+            <div>
+
+              <strong>
+                Sign Out
+              </strong>
+
+              <span>
+                End your GovFlow session
+              </span>
+
+            </div>
+
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  </div>
+
+</header>

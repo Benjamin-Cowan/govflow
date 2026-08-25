@@ -1,0 +1,551 @@
+<div class="settings-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Settings</h1>
+
+      <p>
+        Manage your GovFlow preferences
+        and application behavior.
+      </p>
+    </div>
+
+  </div>
+
+  @if (saved) {
+    <div class="success-message">
+      Settings saved successfully.
+    </div>
+  }
+
+  <form
+    [formGroup]="settingsForm"
+    (ngSubmit)="saveSettings()"
+  >
+
+    <div class="settings-grid">
+
+      <main>
+
+        <!-- General -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>General Preferences</h2>
+
+            <p>
+              Customize how GovFlow displays
+              information.
+            </p>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label for="defaultRequestView">
+                Default Request View
+              </label>
+
+              <select
+                id="defaultRequestView"
+                formControlName="defaultRequestView"
+              >
+                <option>
+                  All Requests
+                </option>
+
+                <option>
+                  My Requests
+                </option>
+
+                <option>
+                  Assigned to Me
+                </option>
+
+                <option>
+                  Under Review
+                </option>
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="itemsPerPage">
+                Items Per Page
+              </label>
+
+              <select
+                id="itemsPerPage"
+                formControlName="itemsPerPage"
+              >
+                <option [ngValue]="5">
+                  5
+                </option>
+
+                <option [ngValue]="10">
+                  10
+                </option>
+
+                <option [ngValue]="20">
+                  20
+                </option>
+
+                <option [ngValue]="50">
+                  50
+                </option>
+              </select>
+
+            </div>
+
+            <div class="form-group">
+
+              <label for="dateFormat">
+                Date Format
+              </label>
+
+              <select
+                id="dateFormat"
+                formControlName="dateFormat"
+              >
+                <option>
+                  MM/DD/YYYY
+                </option>
+
+                <option>
+                  DD/MM/YYYY
+                </option>
+
+                <option>
+                  YYYY-MM-DD
+                </option>
+              </select>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- Accessibility -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>Accessibility</h2>
+
+            <p>
+              Adjust the interface to make
+              GovFlow easier to use.
+            </p>
+
+          </div>
+
+          <div class="setting-list">
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Compact Mode
+                </strong>
+
+                <span>
+                  Reduce spacing in tables,
+                  cards, and lists.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="compactMode"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  High Contrast
+                </strong>
+
+                <span>
+                  Increase contrast for
+                  text and interface controls.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="highContrast"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Reduce Motion
+                </strong>
+
+                <span>
+                  Limit interface animations
+                  and motion effects.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="reduceMotion"
+              >
+
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <!-- Notifications -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Notification Settings
+            </h2>
+
+            <p>
+              Choose how GovFlow notifies
+              you about activity.
+            </p>
+
+          </div>
+
+          <div class="setting-list">
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Email Notifications
+                </strong>
+
+                <span>
+                  Receive important request
+                  updates by email.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="emailNotifications"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Browser Notifications
+                </strong>
+
+                <span>
+                  Receive alerts while
+                  GovFlow is open.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="browserNotifications"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Task Reminders
+                </strong>
+
+                <span>
+                  Receive reminders for
+                  requests requiring your action.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="taskReminders"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Weekly Digest
+                </strong>
+
+                <span>
+                  Receive a weekly summary
+                  of request activity.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="weeklyDigest"
+              >
+
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <!-- Workflow -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Workflow Preferences
+            </h2>
+
+            <p>
+              Control common request workflow
+              behaviors.
+            </p>
+
+          </div>
+
+          <div class="setting-list">
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Auto-Save Drafts
+                </strong>
+
+                <span>
+                  Automatically save unfinished
+                  request forms.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="autoSaveDrafts"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Confirm Before Submit
+                </strong>
+
+                <span>
+                  Show a confirmation before
+                  submitting a request.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="confirmBeforeSubmit"
+              >
+
+            </label>
+
+            <label class="setting-row">
+
+              <div>
+                <strong>
+                  Confirm Before Cancel
+                </strong>
+
+                <span>
+                  Ask for confirmation before
+                  cancelling a request.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="confirmBeforeCancel"
+              >
+
+            </label>
+
+          </div>
+
+        </section>
+
+      </main>
+
+
+      <!-- Sidebar -->
+
+      <aside>
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Session & Security
+            </h2>
+
+            <p>
+              Manage automatic sign-out
+              behavior.
+            </p>
+
+          </div>
+
+          <div class="security-settings">
+
+            <div class="form-group">
+
+              <label for="sessionTimeout">
+                Session Timeout
+              </label>
+
+              <select
+                id="sessionTimeout"
+                formControlName="sessionTimeout"
+              >
+                <option>
+                  15 minutes
+                </option>
+
+                <option>
+                  30 minutes
+                </option>
+
+                <option>
+                  60 minutes
+                </option>
+
+                <option>
+                  2 hours
+                </option>
+              </select>
+
+            </div>
+
+            <label class="setting-row small">
+
+              <div>
+                <strong>
+                  Sign Out When Inactive
+                </strong>
+
+                <span>
+                  Automatically sign out
+                  after the selected timeout.
+                </span>
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="signOutInactive"
+              >
+
+            </label>
+
+          </div>
+
+        </section>
+
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>Application</h2>
+          </div>
+
+          <div class="application-info">
+
+            <div>
+              <span>
+                Application
+              </span>
+
+              <strong>
+                GovFlow
+              </strong>
+            </div>
+
+            <div>
+              <span>
+                Version
+              </span>
+
+              <strong>
+                1.0.0
+              </strong>
+            </div>
+
+            <div>
+              <span>
+                Environment
+              </span>
+
+              <strong>
+                Production
+              </strong>
+            </div>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+    </div>
+
+
+    <!-- Actions -->
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        (click)="resetSettings()"
+      >
+        Reset Defaults
+      </button>
+
+      <button
+        type="submit"
+        class="primary-button"
+      >
+        Save Settings
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

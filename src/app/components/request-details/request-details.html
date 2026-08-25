@@ -1,0 +1,657 @@
+<div class="details-page">
+
+  @if (request) {
+
+    <!-- BREADCRUMB -->
+
+    <div class="breadcrumb">
+
+      <a routerLink="/requests">
+        Requests
+      </a>
+
+      <span>/</span>
+
+      <span>
+        {{ request.id }}
+      </span>
+
+    </div>
+
+
+    <!-- PAGE HEADER -->
+
+    <div class="page-header">
+
+      <div>
+
+        <div class="title-row">
+
+          <h1>
+            {{ request.title }}
+          </h1>
+
+          <span
+            class="status"
+            [ngClass]="getStatusClass(request.status)"
+          >
+            {{ request.status }}
+          </span>
+
+        </div>
+
+        <p>
+          {{ request.id }}
+          ·
+          {{ request.type }}
+        </p>
+
+      </div>
+
+
+      <div class="header-actions">
+
+        @if (
+          request.status === 'Submitted' ||
+          request.status === 'Under Review'
+        ) {
+
+          <button
+            type="button"
+            class="primary-button"
+            (click)="reviewRequest()"
+          >
+            Review Request
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <!-- MAIN LAYOUT -->
+
+    <div class="content-grid">
+
+      <!-- MAIN CONTENT -->
+
+      <main>
+
+        <!-- REQUEST DETAILS -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>
+              Request Details
+            </h2>
+          </div>
+
+
+          <div class="details-grid">
+
+            <div class="detail-item">
+
+              <span>
+                Request Type
+              </span>
+
+              <strong>
+                {{ request.type }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Priority
+              </span>
+
+              <strong>
+                {{ request.priority }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Department
+              </span>
+
+              <strong>
+                {{ request.department }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Request Owner
+              </span>
+
+              <strong>
+                {{ request.owner }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Submitted
+              </span>
+
+              <strong>
+
+                @if (
+                  request.submittedDate
+                ) {
+
+                  {{
+                    request.submittedDate
+                      | date:'MMM d, y'
+                  }}
+
+                } @else {
+
+                  Not submitted
+
+                }
+
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Requested Completion
+              </span>
+
+              <strong>
+                {{
+                  request.requestedDate
+                    | date:'MMM d, y'
+                }}
+              </strong>
+
+            </div>
+
+
+            <div class="detail-item">
+
+              <span>
+                Estimated Cost
+              </span>
+
+              <strong>
+                {{
+                  request.estimatedCost
+                    | currency
+                }}
+              </strong>
+
+            </div>
+
+
+            @if (request.reviewer) {
+
+              <div class="detail-item">
+
+                <span>
+                  Reviewer
+                </span>
+
+                <strong>
+                  {{ request.reviewer }}
+                </strong>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+
+        <!-- DESCRIPTION -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>
+              Description
+            </h2>
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              {{ request.description }}
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- BUSINESS JUSTIFICATION -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Business Justification
+            </h2>
+
+          </div>
+
+          <div class="card-body">
+
+            <p>
+              {{ request.justification }}
+            </p>
+
+          </div>
+
+        </section>
+
+
+        <!-- REVIEW COMMENTS -->
+
+        @if (request.reviewComments) {
+
+          <section class="card">
+
+            <div class="card-header">
+
+              <h2>
+                Review Comments
+              </h2>
+
+            </div>
+
+            <div class="card-body">
+
+              <div
+                class="review-comment"
+                [class.approved-comment]="
+                  request.status === 'Approved'
+                "
+                [class.rejected-comment]="
+                  request.status === 'Rejected'
+                "
+                [class.changes-comment]="
+                  request.status === 'Changes Requested'
+                "
+              >
+
+                <strong>
+                  {{ request.reviewer || 'Reviewer' }}
+                </strong>
+
+                <p>
+                  {{ request.reviewComments }}
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
+        }
+
+
+        <!-- SUPPORTING DOCUMENTS -->
+
+        <section class="card">
+
+          <div class="card-header document-header">
+
+            <div>
+
+              <h2>
+                Supporting Documents
+              </h2>
+
+              <p>
+                Supporting files associated
+                with this request.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="document-list">
+
+            @if (
+              request.type === 'Travel'
+            ) {
+
+              <div class="document-item">
+
+                <div class="document-info">
+
+                  <div class="document-icon">
+                    📄
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      travel-itinerary.pdf
+                    </strong>
+
+                    <span>
+                      425 KB · PDF document
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="download-button"
+                >
+                  Download
+                </button>
+
+              </div>
+
+
+              <div class="document-item">
+
+                <div class="document-info">
+
+                  <div class="document-icon">
+                    📄
+                  </div>
+
+                  <div>
+
+                    <strong>
+                      conference-registration.pdf
+                    </strong>
+
+                    <span>
+                      218 KB · PDF document
+                    </span>
+
+                  </div>
+
+                </div>
+
+                <button
+                  type="button"
+                  class="download-button"
+                >
+                  Download
+                </button>
+
+              </div>
+
+            } @else {
+
+              <div class="empty-documents">
+
+                <div class="empty-document-icon">
+                  📄
+                </div>
+
+                <strong>
+                  No documents attached
+                </strong>
+
+                <span>
+                  This request does not have
+                  supporting documents.
+                </span>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+      </main>
+
+
+      <!-- SIDEBAR -->
+
+      <aside>
+
+        <!-- WORKFLOW -->
+
+        <section class="card workflow-card">
+
+          <div class="card-header">
+
+            <div>
+
+              <h2>
+                Workflow Status
+              </h2>
+
+              <p>
+                Request progress
+              </p>
+
+            </div>
+
+          </div>
+
+
+          <div class="workflow">
+
+            @for (
+              item of workflow;
+              track item.title;
+              let last = $last
+            ) {
+
+              <div class="workflow-item">
+
+                <div class="workflow-marker">
+
+                  <div
+                    class="workflow-dot"
+                    [class.complete]="
+                      item.completed
+                    "
+                    [class.active]="
+                      item.active
+                    "
+                    [class.rejected]="
+                      item.rejected
+                    "
+                    [class.changes-requested]="
+                      item.changesRequested
+                    "
+                  >
+
+                    @if (item.completed) {
+                      ✓
+                    }
+
+                    @if (item.rejected) {
+                      ×
+                    }
+
+                    @if (
+                      item.changesRequested
+                    ) {
+                      !
+                    }
+
+                  </div>
+
+
+                  @if (!last) {
+
+                    <div
+                      class="workflow-line"
+                      [class.complete]="
+                        item.completed
+                      "
+                    ></div>
+
+                  }
+
+                </div>
+
+
+                <div class="workflow-content">
+
+                  <strong>
+                    {{ item.title }}
+                  </strong>
+
+                  <p>
+                    {{ item.description }}
+                  </p>
+
+                  <span>
+                    {{ item.user }}
+                  </span>
+
+                  @if (item.date) {
+
+                    <small>
+                      {{
+                        item.date
+                          | date:'MMM d, y'
+                      }}
+                    </small>
+
+                  }
+
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+        </section>
+
+
+        <!-- SUMMARY -->
+
+        <section class="card summary-card">
+
+          <div class="card-header">
+            <h2>
+              Request Summary
+            </h2>
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Status
+            </span>
+
+            <span
+              class="status"
+              [ngClass]="
+                getStatusClass(
+                  request.status
+                )
+              "
+            >
+              {{ request.status }}
+            </span>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Priority
+            </span>
+
+            <strong>
+              {{ request.priority }}
+            </strong>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Owner
+            </span>
+
+            <strong>
+              {{ request.owner }}
+            </strong>
+
+          </div>
+
+
+          <div class="summary-row">
+
+            <span>
+              Department
+            </span>
+
+            <strong>
+              {{ request.department }}
+            </strong>
+
+          </div>
+
+
+          @if (request.reviewer) {
+
+            <div class="summary-row">
+
+              <span>
+                Reviewer
+              </span>
+
+              <strong>
+                {{ request.reviewer }}
+              </strong>
+
+            </div>
+
+          }
+
+        </section>
+
+      </aside>
+
+    </div>
+
+  } @else {
+
+    <div class="loading">
+      Loading request...
+    </div>
+
+  }
+
+</div>

@@ -1,0 +1,494 @@
+<div class="profile-page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Profile</h1>
+
+      <p>
+        Manage your account information
+        and preferences.
+      </p>
+    </div>
+
+    @if (!isEditing) {
+
+      <button
+        type="button"
+        class="primary-button"
+        (click)="editProfile()"
+      >
+        Edit Profile
+      </button>
+
+    }
+
+  </div>
+
+  <form
+    [formGroup]="profileForm"
+    (ngSubmit)="saveProfile()"
+  >
+
+    <div class="profile-grid">
+
+      <main>
+
+        <!-- Profile Information -->
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>Personal Information</h2>
+
+            <p>
+              Your basic account information.
+            </p>
+          </div>
+
+
+          <div class="profile-summary">
+
+            <div class="avatar">
+              {{ initials }}
+            </div>
+
+            <div>
+
+              <h3>
+                {{ user.firstName }}
+                {{ user.lastName }}
+              </h3>
+
+              <p>
+                {{ user.role }}
+              </p>
+
+              <span>
+                {{ user.department }}
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <div class="form-grid">
+
+            <div class="form-group">
+
+              <label for="firstName">
+                First Name
+              </label>
+
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+              >
+
+              @if (
+                f['firstName'].touched &&
+                f['firstName'].invalid
+              ) {
+                <div class="error-message">
+                  First name is required.
+                </div>
+              }
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="lastName">
+                Last Name
+              </label>
+
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+              >
+
+              @if (
+                f['lastName'].touched &&
+                f['lastName'].invalid
+              ) {
+                <div class="error-message">
+                  Last name is required.
+                </div>
+              }
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="email">
+                Email Address
+              </label>
+
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+              >
+
+              @if (
+                f['email'].touched &&
+                f['email'].errors?.['required']
+              ) {
+                <div class="error-message">
+                  Email is required.
+                </div>
+              }
+
+              @if (
+                f['email'].touched &&
+                f['email'].errors?.['email']
+              ) {
+                <div class="error-message">
+                  Enter a valid email address.
+                </div>
+              }
+
+            </div>
+
+
+            <div class="form-group">
+
+              <label for="phone">
+                Phone Number
+              </label>
+
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+              >
+
+            </div>
+
+
+            <div class="form-group full-width">
+
+              <label for="location">
+                Location
+              </label>
+
+              <input
+                id="location"
+                type="text"
+                formControlName="location"
+              >
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- Notifications -->
+
+        <section class="card">
+
+          <div class="card-header">
+
+            <h2>
+              Notification Preferences
+            </h2>
+
+            <p>
+              Choose which GovFlow notifications
+              you receive.
+            </p>
+
+          </div>
+
+
+          <div class="notification-list">
+
+            <label class="notification-item">
+
+              <div>
+
+                <strong>
+                  Email Notifications
+                </strong>
+
+                <span>
+                  Receive general GovFlow
+                  notifications by email.
+                </span>
+
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="emailNotifications"
+              >
+
+            </label>
+
+
+            <label class="notification-item">
+
+              <div>
+
+                <strong>
+                  Request Status Updates
+                </strong>
+
+                <span>
+                  Receive notifications when
+                  your request status changes.
+                </span>
+
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="statusNotifications"
+              >
+
+            </label>
+
+
+            <label class="notification-item">
+
+              <div>
+
+                <strong>
+                  Approval Tasks
+                </strong>
+
+                <span>
+                  Receive alerts when a request
+                  requires your review.
+                </span>
+
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="approvalNotifications"
+              >
+
+            </label>
+
+
+            <label class="notification-item">
+
+              <div>
+
+                <strong>
+                  Weekly Summary
+                </strong>
+
+                <span>
+                  Receive a weekly summary
+                  of request activity.
+                </span>
+
+              </div>
+
+              <input
+                type="checkbox"
+                formControlName="weeklySummary"
+              >
+
+            </label>
+
+          </div>
+
+        </section>
+
+
+        @if (isEditing) {
+
+          <div class="form-actions">
+
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="cancelEdit()"
+            >
+              Cancel
+            </button>
+
+            <button
+              type="submit"
+              class="primary-button"
+            >
+              Save Changes
+            </button>
+
+          </div>
+
+        }
+
+      </main>
+
+
+      <!-- Sidebar -->
+
+      <aside>
+
+        <section class="card">
+
+          <div class="card-header">
+            <h2>Account Details</h2>
+          </div>
+
+
+          <div class="account-list">
+
+            <div class="account-row">
+
+              <span>Employee ID</span>
+
+              <strong>
+                {{ user.employeeId }}
+              </strong>
+
+            </div>
+
+
+            <div class="account-row">
+
+              <span>Role</span>
+
+              <strong>
+                {{ user.role }}
+              </strong>
+
+            </div>
+
+
+            <div class="account-row">
+
+              <span>Department</span>
+
+              <strong>
+                {{ user.department }}
+              </strong>
+
+            </div>
+
+
+            <div class="account-row">
+
+              <span>Supervisor</span>
+
+              <strong>
+                {{ user.supervisor }}
+              </strong>
+
+            </div>
+
+
+            <div class="account-row">
+
+              <span>Account Status</span>
+
+              <span class="active-status">
+                Active
+              </span>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <section class="card security-card">
+
+          <div class="card-header">
+
+            <h2>
+              Security
+            </h2>
+
+            <p>
+              Account security settings.
+            </p>
+
+          </div>
+
+
+          <div class="security-option">
+
+            <div>
+
+              <strong>
+                Password
+              </strong>
+
+              <span>
+                Last changed 45 days ago
+              </span>
+
+            </div>
+
+            <button
+              type="button"
+            >
+              Change
+            </button>
+
+          </div>
+
+
+          <div class="security-option">
+
+            <div>
+
+              <strong>
+                Multi-Factor Authentication
+              </strong>
+
+              <span>
+                Enabled
+              </span>
+
+            </div>
+
+            <span class="enabled">
+              ✓
+            </span>
+
+          </div>
+
+
+          <div class="security-option">
+
+            <div>
+
+              <strong>
+                PIV / CAC
+              </strong>
+
+              <span>
+                Government smart card
+              </span>
+
+            </div>
+
+            <span class="enabled">
+              Connected
+            </span>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+    </div>
+
+  </form>
+
+</div>
